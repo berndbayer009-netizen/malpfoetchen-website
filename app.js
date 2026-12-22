@@ -1,24 +1,26 @@
 {
 const $ = id => document.getElementById(id);
 
-// Bücher: Live-Titel mit Amazon-Link. Neue Bücher hier eintragen.
-const live = [
-  {img:'zoo', title:'Mein erstes Ausmalbuch ab 2 Jahre: Süße Zootiere', text:'30 Zootiere wie Löwe, Elefant, Giraffe und Panda, einseitig bedruckt.', price:'6,99 €', asin:'B0HVL1Q5F1', age:'ab 2 Jahren'},
-  {img:'weihnachten', title:'Mein erstes Weihnachts-Ausmalbuch ab 2 Jahre', text:'30 Motive wie Weihnachtsbaum, Schneemann und Rentier, einseitig bedruckt.', price:'6,99 €', asin:'B0HVNTG36T', age:'ab 2 Jahren'}
+// Bücher: Ein Eintrag pro Buch. Mit asin + price erscheint es unter „Jetzt bei Amazon“,
+// ohne asin unter „Bald im Regal“. Neues Buch live: asin und price eintragen, fertig.
+const books = [
+  {img:'zoo', title:'Mein erstes Ausmalbuch ab 2 Jahre: Süße Zootiere', text:'30 Zootiere wie Löwe, Elefant, Giraffe und Panda, einseitig bedruckt.', price:'7,48 €', asin:'B0HVL1Q5F1', age:'ab 2 Jahren'},
+  {img:'weihnachten', title:'Mein erstes Weihnachts-Ausmalbuch ab 2 Jahre', text:'30 Motive wie Weihnachtsbaum, Schneemann und Rentier, einseitig bedruckt.', price:'7,48 €', asin:'B0HVNTG36T', age:'ab 2 Jahren'},
+  {img:'fasching', title:'Mein erstes Faschings-Ausmalbuch ab 2 Jahre', short:'Fasching', text:'Clown, Prinzessin, Pirat, Ritter und viele Kostüme mehr, einseitig bedruckt.', price:'', asin:'', age:'ab 2 Jahren'},
+  {img:'fahrzeuge', title:'Mein erstes Ausmalbuch ab 2 Jahre: Fahrzeuge', short:'Fahrzeuge', text:'Feuerwehr, Bagger, Traktor und viele andere Fahrzeuge, einseitig bedruckt.', price:'', asin:'', age:'ab 2 Jahren'},
+  {img:'tierwelt', title:'Das große Tier-Ausmalbuch ab 6 Jahre', short:'Das große Tier-Ausmalbuch', text:'Realistische Tiere aus aller Welt mit Tierfakten, einseitig bedruckt.', price:'', asin:'', age:'ab 6 Jahren'},
+  {img:'bauernhof', title:'Mein erstes Ausmalbuch ab 2 Jahre: Süße Bauernhoftiere', short:'Süße Bauernhoftiere', price:'', asin:'', age:'ab 2 Jahren'},
+  {img:'dinosaurier', title:'Mein erstes Ausmalbuch ab 2 Jahre: Dinosaurier', short:'Dinosaurier', price:'', asin:'', age:'ab 2 Jahren'},
+  {img:'ostern', title:'Mein erstes Oster-Ausmalbuch ab 2 Jahre', short:'Oster-Ausmalbuch', price:'', asin:'', age:'ab 2 Jahren'}
 ];
-const soon = [
-  {img:'tierwelt', title:'Das große Tier-Ausmalbuch', age:'ab 6 Jahren'},
-  {img:'bauernhof', title:'Süße Bauernhoftiere', age:'ab 2 Jahren'},
-  {img:'fahrzeuge', title:'Fahrzeuge', age:'ab 2 Jahren'},
-  {img:'dinosaurier', title:'Dinosaurier', age:'ab 2 Jahren'},
-  {img:'ostern', title:'Oster-Ausmalbuch', age:'ab 2 Jahren'}
-];
+const live = books.filter(b => b.asin && b.price);
+const soon = books.filter(b => !(b.asin && b.price));
 
 $('shelf').innerHTML = live.map(b => `
   <article class="book">
-    <img src="img/cover-${b.img}.webp" alt="Cover: ${b.title}" loading="lazy" width="640" height="823">
+    <img src="img/cover-${b.img}.webp" alt="Cover: ${b.title}" loading="lazy" width="640" height="830">
     <div>
-      <span class="tag">${b.age}</span>
+      <span class="tag${b.age.includes('6') ? ' age6' : ''}">${b.age}</span>
       <h3>${b.title}</h3>
       <p>${b.text}</p>
       <div class="row"><span class="price">${b.price}</span><a class="btn" href="https://www.amazon.de/dp/${b.asin}" rel="noopener">Bei Amazon ansehen</a></div>
@@ -26,7 +28,7 @@ $('shelf').innerHTML = live.map(b => `
   </article>`).join('');
 
 $('rail').innerHTML = soon.map(b => `
-  <figure><img src="img/cover-${b.img}.webp" alt="Cover: ${b.title}" loading="lazy" width="640" height="847"><figcaption>${b.title}<small>${b.age}</small></figcaption></figure>`).join('');
+  <figure><img src="img/cover-${b.img}.webp" alt="Cover: ${b.title}" loading="lazy" width="640" height="847"><figcaption>${b.short || b.title}<small>${b.age}</small></figcaption></figure>`).join('');
 const rail = $('rail');
 const step = d => rail.scrollBy({left: d * rail.clientWidth * 0.8, behavior: 'smooth'});
 $('prev').onclick = () => step(-1);
