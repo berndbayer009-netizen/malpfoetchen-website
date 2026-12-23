@@ -7,7 +7,7 @@ const books = [
   {img:'zoo', title:'Mein erstes Ausmalbuch ab 2 Jahre: Süße Zootiere', text:'30 Zootiere wie Löwe, Elefant, Giraffe und Panda, einseitig bedruckt.', price:'7,48 €', asin:'B0HVL1Q5F1', age:'ab 2 Jahren'},
   {img:'weihnachten', title:'Mein erstes Weihnachts-Ausmalbuch ab 2 Jahre', text:'30 Motive wie Weihnachtsbaum, Schneemann und Rentier, einseitig bedruckt.', price:'7,48 €', asin:'B0HVNTG36T', age:'ab 2 Jahren'},
   {img:'fasching', title:'Mein erstes Faschings-Ausmalbuch ab 2 Jahre', short:'Fasching', text:'50 Motive: Clown, Prinzessin, Pirat, Ritter und viele Kostüme mehr, einseitig bedruckt.', price:'10,69 €', asin:'B0HX1SNG9S', age:'ab 2 Jahren'},
-  {img:'fahrzeuge', title:'Mein erstes Ausmalbuch ab 2 Jahre: Fahrzeuge', short:'Fahrzeuge', text:'50 Motive: Feuerwehr, Bagger, Traktor und viele andere Fahrzeuge, einseitig bedruckt.', price:'', asin:'', age:'ab 2 Jahren'},
+  {img:'fahrzeuge', title:'Mein erstes Ausmalbuch ab 2 Jahre: Fahrzeuge', short:'Fahrzeuge', text:'50 Motive: Feuerwehr, Bagger, Traktor und viele andere Fahrzeuge, einseitig bedruckt.', price:'10,69 €', asin:'B0HXDR763T', age:'ab 2 Jahren'},
   {img:'tierwelt', title:'Das große Tier-Ausmalbuch ab 6 Jahre', short:'Das große Tier-Ausmalbuch', text:'Realistische Tiere aus aller Welt mit Tierfakten, einseitig bedruckt.', price:'', asin:'', age:'ab 6 Jahren'},
   {img:'bauernhof', title:'Mein erstes Ausmalbuch ab 2 Jahre: Süße Bauernhoftiere', short:'Süße Bauernhoftiere', price:'', asin:'', age:'ab 2 Jahren'},
   {img:'dinosaurier', title:'Mein erstes Ausmalbuch ab 2 Jahre: Dinosaurier', short:'Dinosaurier', price:'', asin:'', age:'ab 2 Jahren'},
